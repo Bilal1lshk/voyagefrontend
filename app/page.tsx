@@ -64,7 +64,10 @@ function Planner() {
 
     try {
       const apiUrl =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+        process.env.NEXT_PUBLIC_API_URL ??
+        (process.env.NODE_ENV === "production"
+          ? "https://voyage-ten-zeta.vercel.app"
+          : "http://127.0.0.1:8000");
       const result = await fetch(`${apiUrl}/api/trips`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
